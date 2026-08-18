@@ -1,0 +1,6 @@
+{
+  "name": "شمس النهار - Shams Al Nahar",
+  "description": "تطبيق موسيقي رومانسي فاخر ثلاثي الأبعاد مهداة إلى شمس النهار بمناسبة عيد ميلادها - A luxury romantic 3D music app dedicated to Shams Al Nahar",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -70,7 +70,11 @@ export const YouTubeEngine: React.FC<YouTubeEngineProps> = ({
 
     if (playerRef.current) {
       try {
-        playerRef.current.loadVideoById(videoId);
+        if (playerState.isPlaying) {
+          playerRef.current.loadVideoById(videoId);
+        } else if (playerRef.current.cueVideoById) {
+          playerRef.current.cueVideoById(videoId);
+        }
         return;
       } catch (e) {
         console.warn('Error loading video by ID, recreating player:', e);
@@ -83,7 +87,7 @@ export const YouTubeEngine: React.FC<YouTubeEngineProps> = ({
         width: '100%',
         videoId: videoId,
         playerVars: {
-          autoplay: 1,
+          autoplay: 0,
           controls: 0,
           disablekb: 1,
           enablejsapi: 1,
@@ -96,13 +100,15 @@ export const YouTubeEngine: React.FC<YouTubeEngineProps> = ({
         events: {
           onReady: (event: any) => {
             event.target.setVolume(playerState.volume);
-            event.target.playVideo();
-            setPlayerState((prev) => ({
-              ...prev,
-              isPlaying: true,
-              isBuffering: false,
-              error: null,
-            }));
+            if (playerState.isPlaying) {
+              event.target.playVideo();
+              setPlayerState((prev) => ({
+                ...prev,
+                isPlaying: true,
+                isBuffering: false,
+                error: null,
+              }));
+            }
           },
           onStateChange: (event: any) => {
             // YT.PlayerState: -1 (unstarted), 0 (ended), 1 (playing), 2 (paused), 3 (buffering), 5 (video cued)

@@ -79,8 +79,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             />
 
             {/* Gradient Overlays for Cinematic Atmosphere & Text Contrast */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050914]/80 via-transparent to-[#050914]/80" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06102b] via-[#06102b]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#06102b]/80 via-transparent to-[#06102b]/80" />
 
             {/* Floating Soft Golden Halo */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-32 bg-[#F5B72C]/20 rounded-full blur-3xl pointer-events-none" />
@@ -93,7 +93,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 transition={{ duration: 0.6 }}
                 className="max-w-xl space-y-3"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A1735]/80 border border-[#FFD85A]/40 text-[#FFD85A] text-xs font-semibold backdrop-blur-md">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0c1e48]/80 border border-[#FFD85A]/40 text-[#FFD85A] text-xs font-semibold backdrop-blur-md">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{t.heroTagline}</span>
                 </div>

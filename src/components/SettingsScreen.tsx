@@ -16,6 +16,8 @@ import {
   FileCode,
   Download,
   Sparkles,
+  Palette,
+  Heart,
 } from 'lucide-react';
 
 interface SettingsScreenProps {
@@ -25,6 +27,7 @@ interface SettingsScreenProps {
   onToggleLanguage: () => void;
   onTriggerPWAInstall?: () => void;
   isPWAInstallable?: boolean;
+  onReplaySplash?: () => void;
 }
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
@@ -34,6 +37,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onToggleLanguage,
   onTriggerPWAInstall,
   isPWAInstallable = false,
+  onReplaySplash,
 }) => {
   const t = translations[language];
   const [selectedFile, setSelectedFile] = useState<AndroidFile>(ANDROID_PROJECT_FILES[0]);
@@ -121,23 +125,117 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      {/* Theme Setting */}
-      <div className="glass-gold p-5 rounded-2xl border border-[#F5B72C]/30 flex items-center justify-between">
+      {/* Color Theme Setting */}
+      <div className="glass-gold p-5 rounded-2xl border border-[#F5B72C]/30 space-y-3">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-[#F5B72C]/15 text-[#FFD85A]">
-            <Moon className="w-5 h-5" />
+            <Palette className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-sm sm:text-base font-bold text-white">
-              {t.settings.theme}
+              {t.settings.themeTitle}
             </h3>
-            <p className="text-xs text-amber-200/60">{t.settings.darkMode}</p>
+            <p className="text-xs text-amber-200/60">{t.settings.themeDesc}</p>
           </div>
         </div>
 
-        <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#050914] border border-[#F5B72C]/40 text-[#FFD85A]">
-          Active
-        </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          {/* Classic Gold Theme */}
+          <button
+            id="theme-switch-gold"
+            onClick={() =>
+              onUpdateSettings((prev) => ({
+                ...prev,
+                colorTheme: 'gold',
+              }))
+            }
+            className={`p-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all text-start border cursor-pointer flex items-center justify-between ${
+              (settings.colorTheme || 'gold') === 'gold'
+                ? 'bg-gradient-to-r from-[#FFD85A] to-[#F5B72C] text-[#050914] border-[#FFD85A] shadow-[0_0_15px_rgba(245,183,44,0.4)] scale-[1.02]'
+                : 'bg-[#050914] text-slate-300 border-white/10 hover:border-[#F5B72C]/40'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="w-4 h-4 rounded-full bg-[#FFD85A] border border-[#050914] shadow-sm inline-block" />
+              <span>{t.settings.themeGold}</span>
+            </div>
+            {(settings.colorTheme || 'gold') === 'gold' && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#050914] text-[#FFD85A] font-bold">
+                {language === 'ar' ? 'مفعّل' : 'Active'}
+              </span>
+            )}
+          </button>
+
+          {/* Romantic Rose Theme */}
+          <button
+            id="theme-switch-rose"
+            onClick={() =>
+              onUpdateSettings((prev) => ({
+                ...prev,
+                colorTheme: 'rose',
+              }))
+            }
+            className={`p-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all text-start border cursor-pointer flex items-center justify-between ${
+              settings.colorTheme === 'rose'
+                ? 'bg-gradient-to-r from-[#FF758F] to-[#FF2E63] text-white border-[#FF758F] shadow-[0_0_15px_rgba(255,46,99,0.4)] scale-[1.02]'
+                : 'bg-[#050914] text-slate-300 border-white/10 hover:border-[#FF4D6D]/40'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="w-4 h-4 rounded-full bg-[#FF2E63] border border-white/30 shadow-sm inline-block" />
+              <span>{t.settings.themeRose}</span>
+            </div>
+            {settings.colorTheme === 'rose' && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#120614] text-[#FF758F] font-bold">
+                {language === 'ar' ? 'مفعّل' : 'Active'}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Romantic Song Celebration Visual Effects */}
+      <div className="glass-gold p-5 rounded-2xl border border-[#F5B72C]/30 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-[#F5B72C]/15 text-[#FFD85A]">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-white">
+              {t.settings.romanticEffectsTitle}
+            </h3>
+            <p className="text-xs text-amber-200/60">{t.settings.romanticEffectsDesc}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          {[
+            { id: 'both', label: t.settings.effectsBoth },
+            { id: 'hearts', label: t.settings.effectsHearts },
+            { id: 'fireworks', label: t.settings.effectsFireworks },
+            { id: 'none', label: t.settings.effectsNone },
+          ].map((effect) => {
+            const isSelected = (settings.romanticEffect || 'both') === effect.id;
+            return (
+              <button
+                key={effect.id}
+                onClick={() =>
+                  onUpdateSettings((prev) => ({
+                    ...prev,
+                    romanticEffect: effect.id as any,
+                  }))
+                }
+                className={`p-2.5 rounded-xl text-xs font-bold transition-all text-center border cursor-pointer ${
+                  isSelected
+                    ? 'bg-gradient-to-r from-[#FFD85A] to-[#F5B72C] text-[#050914] border-[#FFD85A] shadow-[0_0_12px_rgba(245,183,44,0.4)]'
+                    : 'bg-[#050914] text-slate-300 border-white/10 hover:border-[#F5B72C]/40'
+                }`}
+              >
+                {effect.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Motion & Performance Setting */}
@@ -179,6 +277,35 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           />
         </button>
       </div>
+
+      {/* 3D Intro Replay */}
+      {onReplaySplash && (
+        <div className="glass-gold p-5 rounded-2xl border border-[#F5B72C]/30 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-[#F5B72C]/15 text-[#FFD85A]">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-white">
+                {language === 'ar' ? 'شاشة البداية ثلاثية الأبعاد 🎬' : '3D Cinematic Intro 🎬'}
+              </h3>
+              <p className="text-xs text-amber-200/60">
+                {language === 'ar'
+                  ? 'إعادة تشغيل مقدمة الشعار والاسم المضيء ثلاثي الأبعاد (5 ثوانٍ)'
+                  : 'Replay 5-second 3D illuminated logo intro'}
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="replay-3d-intro-btn"
+            onClick={onReplaySplash}
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FFD85A] to-[#F5B72C] text-[#050914] shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          >
+            {language === 'ar' ? 'تشغيل الآن' : 'Play Now'}
+          </button>
+        </div>
+      )}
 
       {/* Android Studio & APK Center */}
       <div className="glass-gold-active p-6 rounded-3xl border-2 border-[#F5B72C]/40 space-y-4 shadow-xl">

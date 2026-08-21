@@ -48,10 +48,10 @@ export const InstallModal: React.FC<InstallModalProps> = ({
           initial={{ scale: 0.9, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0, y: 20 }}
-          className="bg-[#0A1735] border-2 border-[#F5B72C]/50 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden"
+          className="bg-gradient-to-b from-[#12285a] via-[#0c1c42] to-[#060f26] border-2 border-[#F5B72C]/50 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-[0_20px_50px_rgba(2,6,22,0.9)] overflow-hidden"
         >
           {/* Header */}
-          <div className="p-5 border-b border-[#F5B72C]/20 flex items-center justify-between bg-gradient-to-r from-[#0A1735] via-[#0E1E46] to-[#0A1735]">
+          <div className="p-5 border-b border-[#F5B72C]/20 flex items-center justify-between bg-gradient-to-r from-[#173372] via-[#102554] to-[#173372]">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-[#F5B72C] to-[#FFD85A] text-[#050914] shadow-lg">
                 <Smartphone className="w-6 h-6" />

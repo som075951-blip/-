@@ -23,8 +23,9 @@ export const ThreeDCard: React.FC<ThreeDCardProps> = ({
   const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !e.currentTarget || typeof e.currentTarget.getBoundingClientRect !== 'function') return;
     const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return;
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;

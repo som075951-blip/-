@@ -18,6 +18,8 @@ export interface Song {
   coverUrl: string;
   dedicationAr: string;
   dedicationEn: string;
+  shamsCongratulationAr?: string;
+  shamsCongratulationEn?: string;
   category: 'romantic' | 'birthday' | 'special';
   featured?: boolean;
 }
@@ -33,12 +35,20 @@ export interface PlayerState {
   isShuffle: boolean;
   isBuffering: boolean;
   isOffline: boolean;
+  isVideoMode: boolean;
+  autoPlayNext: boolean;
+  crossfadeEnabled: boolean;
   error: string | null;
 }
 
 export interface UserSettings {
   language: Language;
+  colorTheme?: 'gold' | 'rose';
   reduceMotion: boolean;
   soundEffects: boolean;
   firstLaunchCompleted: boolean;
+  romanticEffect?: 'both' | 'hearts' | 'fireworks' | 'none';
+  autoPlayNext?: boolean;
+  crossfadeEnabled?: boolean;
+  defaultVideoMode?: boolean;
 }

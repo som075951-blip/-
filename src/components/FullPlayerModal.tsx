@@ -20,6 +20,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { AudioVisualizer } from './AudioVisualizer';
+import { triggerRomanticFireworks } from '../utils/romanticCelebration';
 
 interface FullPlayerModalProps {
   isOpen: boolean;
@@ -99,12 +100,12 @@ export const FullPlayerModal: React.FC<FullPlayerModalProps> = ({
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 220 }}
-        className="fixed inset-0 z-50 bg-[#050914] text-white flex flex-col justify-between overflow-y-auto"
+        className="fixed inset-0 z-50 bg-gradient-to-b from-[#173578] via-[#0c1c42] to-[#030716] text-white flex flex-col justify-between overflow-y-auto"
       >
         {/* Background Ambient Lighting */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-[#F5B72C]/15 via-[#FF9D35]/15 to-transparent blur-3xl" />
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[500px] h-64 rounded-full bg-[#0A1735]/60 blur-2xl" />
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-[#1e40af]/30 via-[#F5B72C]/15 to-transparent blur-3xl" />
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[500px] h-64 rounded-full bg-[#12285e]/40 blur-2xl" />
         </div>
 
         {/* Top Header Bar */}
@@ -412,6 +413,21 @@ export const FullPlayerModal: React.FC<FullPlayerModalProps> = ({
                 className="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#FFD85A]"
               />
             </div>
+
+            {/* Romantic Spark / Fireworks On-Demand Button */}
+            <button
+              id="full-player-celebrate-btn"
+              onClick={() => {
+                triggerRomanticFireworks();
+                setShowToast(language === 'ar' ? 'ألعاب نارية وقلوب حب لعيونكِ ✨💖' : 'Romantic Fireworks & Love for you ✨💖');
+                setTimeout(() => setShowToast(null), 2500);
+              }}
+              className="inline-flex items-center gap-1 text-xs text-rose-300 hover:text-white transition-all py-1 px-2.5 rounded-full bg-rose-500/20 hover:bg-rose-500/40 border border-rose-500/40 active:scale-95 cursor-pointer"
+              title="Romantic Fireworks & Hearts"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#FFD85A]" />
+              <span>{language === 'ar' ? 'ألعاب نارية 💖' : 'Fireworks 💖'}</span>
+            </button>
 
             <a
               id="full-player-youtube-direct-link"

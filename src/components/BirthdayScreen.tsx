@@ -4,7 +4,7 @@ import { Song } from '../types';
 import { translations } from '../data/translations';
 import { ThreeDCard } from './ThreeDCard';
 import { Cake, Sparkles, Play, Heart, Flame, Gift } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { triggerConfetti } from '../utils/romanticCelebration';
 
 interface BirthdayScreenProps {
   songs: Song[];
@@ -28,33 +28,33 @@ export const BirthdayScreen: React.FC<BirthdayScreenProps> = ({
     setCandlesLit(false);
     setWished(true);
 
-    try {
-      // Golden romantic confetti explosion
-      confetti({
-        particleCount: 100,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ['#F5B72C', '#FFD85A', '#FF9D35', '#FF4D6D', '#FFFFFF'],
+    // Golden romantic confetti explosion
+    triggerConfetti({
+      particleCount: 90,
+      spread: 80,
+      origin: { y: 0.6 },
+      colors: ['#F5B72C', '#FFD85A', '#FF9D35', '#FF4D6D', '#FFFFFF'],
+      shapes: ['heart', 'star', 'circle'],
+    });
+
+    setTimeout(() => {
+      triggerConfetti({
+        particleCount: 45,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0.05, y: 0.7 },
+        colors: ['#F5B72C', '#FFD85A', '#FF9D35'],
+        shapes: ['star', 'circle'],
       });
-      setTimeout(() => {
-        confetti({
-          particleCount: 50,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#F5B72C', '#FFD85A', '#FF9D35'],
-        });
-        confetti({
-          particleCount: 50,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#F5B72C', '#FFD85A', '#FF9D35'],
-        });
-      }, 300);
-    } catch (e) {
-      console.warn('Confetti error:', e);
-    }
+      triggerConfetti({
+        particleCount: 45,
+        angle: 120,
+        spread: 55,
+        origin: { x: 0.95, y: 0.7 },
+        colors: ['#F5B72C', '#FFD85A', '#FF9D35'],
+        shapes: ['star', 'circle'],
+      });
+    }, 280);
   };
 
   const handleRelight = () => {

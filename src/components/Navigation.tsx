@@ -31,7 +31,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <nav
       id="bottom-navigation-bar"
-      className="fixed bottom-0 left-0 right-0 z-40 px-3 pb-safe pt-2 bg-[#050914]/90 backdrop-blur-xl border-t border-[#F5B72C]/20 shadow-[0_-10px_30px_rgba(0,0,0,0.7)]"
+      className="fixed bottom-0 left-0 right-0 z-40 px-3 pb-safe pt-2 bg-[#081538]/92 backdrop-blur-xl border-t border-[#F5B72C]/25 shadow-[0_-10px_30px_rgba(2,6,22,0.8)]"
     >
       <div className="max-w-md mx-auto flex items-center justify-around">
         {navItems.map((item) => {

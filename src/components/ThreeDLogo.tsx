@@ -3,11 +3,12 @@ import { motion } from 'motion/react';
 import { APP_ASSETS } from '../data/songs';
 
 interface ThreeDLogoProps {
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   showText?: boolean;
   language?: 'ar' | 'en';
   onClick?: () => void;
   reduceMotion?: boolean;
+  glowColor?: string;
 }
 
 export const ThreeDLogo: React.FC<ThreeDLogoProps> = ({
@@ -25,11 +26,13 @@ export const ThreeDLogo: React.FC<ThreeDLogoProps> = ({
     md: 'w-16 h-16',
     lg: 'w-24 h-24',
     xl: 'w-36 h-36 sm:w-44 sm:h-44',
+    '2xl': 'w-48 h-48 sm:w-60 sm:h-60',
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !e.currentTarget || typeof e.currentTarget.getBoundingClientRect !== 'function') return;
     const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return;
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({ x: -y * 22, y: x * 22 });

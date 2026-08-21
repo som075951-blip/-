@@ -18,10 +18,13 @@ import { BirthdayScreen } from './components/BirthdayScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { InstallModal } from './components/InstallModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
+import { FloatingHeartsOverlay } from './components/FloatingHeartsOverlay';
+import { triggerRomanticFireworks } from './utils/romanticCelebration';
 
 export default function App() {
   const { isInstallable, isInstalled, triggerInstall } = usePWAInstall();
   const [showGlobalInstallModal, setShowGlobalInstallModal] = useState(false);
+  const [celebrationKey, setCelebrationKey] = useState<string | null>(null);
 
   // Load initial settings
   const [settings, setSettings] = useState<UserSettings>(() => {
@@ -33,15 +36,35 @@ export default function App() {
     }
     return {
       language: 'ar', // Arabic default
+      colorTheme: 'gold',
       reduceMotion: false,
       soundEffects: true,
       firstLaunchCompleted: false,
+      romanticEffect: 'both',
     };
   });
 
-  const [showSplash, setShowSplash] = useState<boolean>(() => !settings.firstLaunchCompleted);
+  // Apply theme to document root
+  useEffect(() => {
+    const theme = settings.colorTheme || 'gold';
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [settings.colorTheme]);
+
+  const [showSplash, setShowSplash] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<NavigationTab>('home');
   const [isFullPlayerOpen, setIsFullPlayerOpen] = useState(false);
+
+  // Trigger romantic celebration effects (Fireworks + Floating Hearts)
+  const triggerCelebration = useCallback((songId?: string) => {
+    const effectMode = settings.romanticEffect || 'both';
+    if (effectMode === 'none') return;
+
+    setCelebrationKey(`${songId || 'song'}-${Date.now()}`);
+
+    if ((effectMode === 'both' || effectMode === 'fireworks') && !settings.reduceMotion) {
+      triggerRomanticFireworks();
+    }
+  }, [settings.romanticEffect, settings.reduceMotion]);
 
   // Favorites state
   const [favorites, setFavorites] = useState<string[]>(() => {
@@ -101,7 +124,11 @@ export default function App() {
 
   const handlePlaySong = (song: Song) => {
     if (playerState.currentSong?.id === song.id) {
-      setPlayerState((prev) => ({ ...prev, isPlaying: !prev.isPlaying }));
+      const willPlay = !playerState.isPlaying;
+      setPlayerState((prev) => ({ ...prev, isPlaying: willPlay }));
+      if (willPlay) {
+        triggerCelebration(song.id);
+      }
     } else {
       setPlayerState((prev) => ({
         ...prev,
@@ -111,11 +138,18 @@ export default function App() {
         duration: song.durationSeconds,
         error: null,
       }));
+      triggerCelebration(song.id);
     }
   };
 
   const handleTogglePlay = () => {
-    setPlayerState((prev) => ({ ...prev, isPlaying: !prev.isPlaying }));
+    setPlayerState((prev) => {
+      const willPlay = !prev.isPlaying;
+      if (willPlay && prev.currentSong) {
+        triggerCelebration(prev.currentSong.id);
+      }
+      return { ...prev, isPlaying: willPlay };
+    });
   };
 
   const handleNext = useCallback(() => {
@@ -127,30 +161,34 @@ export default function App() {
       nextIndex = Math.floor(Math.random() * SONGS.length);
     }
 
+    const nextSong = SONGS[nextIndex];
     setPlayerState((prev) => ({
       ...prev,
-      currentSong: SONGS[nextIndex],
+      currentSong: nextSong,
       isPlaying: true,
       currentTime: 0,
-      duration: SONGS[nextIndex].durationSeconds,
+      duration: nextSong.durationSeconds,
       error: null,
     }));
-  }, [playerState.currentSong, playerState.isShuffle]);
+    triggerCelebration(nextSong.id);
+  }, [playerState.currentSong, playerState.isShuffle, triggerCelebration]);
 
   const handlePrev = useCallback(() => {
     if (!playerState.currentSong) return;
     const currentIndex = SONGS.findIndex((s) => s.id === playerState.currentSong?.id);
     const prevIndex = (currentIndex - 1 + SONGS.length) % SONGS.length;
 
+    const prevSong = SONGS[prevIndex];
     setPlayerState((prev) => ({
       ...prev,
-      currentSong: SONGS[prevIndex],
+      currentSong: prevSong,
       isPlaying: true,
       currentTime: 0,
-      duration: SONGS[prevIndex].durationSeconds,
+      duration: prevSong.durationSeconds,
       error: null,
     }));
-  }, [playerState.currentSong]);
+    triggerCelebration(prevSong.id);
+  }, [playerState.currentSong, triggerCelebration]);
 
   const handleSongEnd = useCallback(() => {
     if (playerState.isRepeat && playerState.currentSong) {
@@ -177,9 +215,25 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050914] text-white selection:bg-[#F5B72C]/30 overflow-x-hidden font-sans">
+    <div
+      data-theme={settings.colorTheme || 'gold'}
+      className="relative min-h-screen bg-shams-cosmos text-white overflow-x-hidden font-sans transition-colors duration-500 selection:bg-[#F5B72C]/30"
+    >
       {/* 3D Dynamic Parallax Particles Background */}
-      <ParticleCanvas reduceMotion={settings.reduceMotion} />
+      <ParticleCanvas
+        reduceMotion={settings.reduceMotion}
+        theme={settings.colorTheme || 'gold'}
+      />
+
+      {/* Romantic Floating Hearts Visual Layer */}
+      <FloatingHeartsOverlay
+        triggerKey={celebrationKey}
+        enabled={
+          (settings.romanticEffect || 'both') === 'both' ||
+          (settings.romanticEffect || 'both') === 'hearts'
+        }
+        reduceMotion={settings.reduceMotion}
+      />
 
       {/* Embedded YouTube Playback Engine */}
       <YouTubeEngine
@@ -319,6 +373,7 @@ export default function App() {
                 onToggleLanguage={handleToggleLanguage}
                 onTriggerPWAInstall={triggerInstall}
                 isPWAInstallable={isInstallable}
+                onReplaySplash={() => setShowSplash(true)}
               />
             </motion.div>
           )}

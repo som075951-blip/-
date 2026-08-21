@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 
 interface ParticleCanvasProps {
   reduceMotion?: boolean;
+  theme?: 'gold' | 'rose';
 }
 
 interface Particle {
@@ -18,7 +19,10 @@ interface Particle {
   rotSpeed: number;
 }
 
-export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ reduceMotion = false }) => {
+export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({
+  reduceMotion = false,
+  theme = 'gold',
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
 
@@ -145,24 +149,40 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ reduceMotion = f
           ctx.save();
           ctx.beginPath();
           ctx.arc(parallaxX, parallaxY, p.size * p.z, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 216, 90, ${p.opacity})`;
-          ctx.shadowColor = '#F5B72C';
+          if (theme === 'rose') {
+            ctx.fillStyle = `rgba(255, 140, 170, ${p.opacity})`;
+            ctx.shadowColor = '#FF4D6D';
+          } else {
+            ctx.fillStyle = `rgba(255, 216, 90, ${p.opacity})`;
+            ctx.shadowColor = '#F5B72C';
+          }
           ctx.shadowBlur = 8 * p.z;
           ctx.fill();
           ctx.restore();
         } else if (p.type === 'heart') {
           ctx.save();
-          ctx.shadowColor = '#FF9D35';
-          ctx.shadowBlur = 10;
-          drawHeart(ctx, parallaxX, parallaxY, p.size * p.z, `rgba(245, 183, 44, ${p.opacity * 0.75})`);
+          if (theme === 'rose') {
+            ctx.shadowColor = '#FF2E63';
+            ctx.shadowBlur = 12;
+            drawHeart(ctx, parallaxX, parallaxY, p.size * p.z, `rgba(255, 77, 109, ${p.opacity * 0.85})`);
+          } else {
+            ctx.shadowColor = '#FF9D35';
+            ctx.shadowBlur = 10;
+            drawHeart(ctx, parallaxX, parallaxY, p.size * p.z, `rgba(245, 183, 44, ${p.opacity * 0.75})`);
+          }
           ctx.restore();
         } else if (p.type === 'note' && p.char) {
           ctx.save();
           ctx.translate(parallaxX, parallaxY);
           ctx.rotate(p.rotation);
           ctx.font = `${Math.floor(p.size * p.z * 1.2)}px sans-serif`;
-          ctx.fillStyle = `rgba(255, 240, 180, ${p.opacity * 0.8})`;
-          ctx.shadowColor = '#F5B72C';
+          if (theme === 'rose') {
+            ctx.fillStyle = `rgba(255, 200, 220, ${p.opacity * 0.85})`;
+            ctx.shadowColor = '#FF758F';
+          } else {
+            ctx.fillStyle = `rgba(255, 240, 180, ${p.opacity * 0.8})`;
+            ctx.shadowColor = '#F5B72C';
+          }
           ctx.shadowBlur = 6;
           ctx.fillText(p.char, 0, 0);
           ctx.restore();
@@ -181,7 +201,7 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ reduceMotion = f
       window.removeEventListener('deviceorientation', handleOrientation);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, theme]);
 
   return (
     <canvas

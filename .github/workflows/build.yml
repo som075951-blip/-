@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -23,17 +24,19 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
-
       - name: Install Dependencies
-        run: bun install
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Build Web Assets
-        run: bun run build
+        run: npm run build
 
-      - name: Sync Capacitor
-        run: npx cap sync android
+      - name: Initialize & Sync Capacitor
+        run: |
+          npx cap init "Shams Al Nahar" "com.shams.app" --web-dir dist
+          npx cap add android
+          npx cap sync android
 
       - name: Build APK
         run: |
@@ -41,7 +44,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
